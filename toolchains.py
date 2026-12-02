@@ -169,25 +169,36 @@ def _print_human(rows):
         print()
 
 
+# Cue Vault palette (matches cue/src/cue/tui.py); TTY-gated so piped/scripted output stays clean.
+_T = sys.stdout.isatty()
+
+
+def _c(s, code):
+    return ("\033[%sm%s\033[0m" % (code, s)) if _T else str(s)
+
+
 def _print_compact(rows):
     """One line per toolchain -- for the always-visible panel header."""
     if not rows:
-        print("  (none on the network)")
+        print("  " + _c("(none on the network)", "38;5;240"))
         return
     dot = {"up": "●", "down": "○", "unknown": "◌", "unprobed": "●"}
+    dotcol = {"up": "38;5;79", "down": "38;5;240", "unknown": "38;5;244", "unprobed": "38;5;79"}
     for r in rows:
         if r.get("error"):
-            print("  ○ %s — %s" % (r["name"], r["error"]))
+            print("  %s %s %s %s" % (_c("○", "38;5;240"), _c(r["name"], "97"),
+                                     _c("—", "38;5;240"), _c(r["error"], "38;5;167")))
             continue
         bits = []
         if r.get("tools") is not None:
             bits.append("%d tools" % r["tools"])
         if r.get("triage"):
             bits.append("triage")
-        tier = ("  [%s]" % r["tier"]) if r.get("tier") else ""
-        line = "  %s %s" % (dot.get(r["status"], "●"), r["name"])
+        st = r["status"]
+        line = "  %s %s" % (_c(dot.get(st, "●"), dotcol.get(st, "38;5;79")), _c(r["name"], "97"))
         if bits:
-            line += "  %s" % " · ".join(bits)
+            line += "  " + _c(" · ".join(bits), "38;5;244")
+        tier = ("  " + _c("[%s]" % r["tier"], "38;5;240")) if r.get("tier") else ""
         print(line + tier)
 
 
