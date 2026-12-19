@@ -12,3 +12,7 @@ __pycache__/
 volumes.json
 .jeff-volumes-active.json
 make-roots.json
+
+# Card-ignition runtime state (the edge-detector's last-known card state). Ephemeral --
+# it rebuilds itself on the next card-watch fire; never version it.
+.ignition-last-present

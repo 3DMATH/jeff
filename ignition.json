@@ -1,0 +1,42 @@
+{
+  "_comment": "Card Ignition dials. Read fresh on every card-watch fire. See docs/design/card-ignition.md. mode=dry-run logs intended actions to logs/card-ignition.log and does NOT spawn or brick -- flip to live once the sequence reads right.",
+  "enabled": true,
+  "mode": "live",
+  "ignition_card": "jeff",
+  "marker": "",
+  "beep": {
+    "on": true,
+    "sound": "lib/sounds/startup.wav"
+  },
+  "confirm": {
+    "on": true,
+    "prompt": "Do you want to open your 🔒 Cue Vault?",
+    "icon": "note",
+    "timeout": 120
+  },
+  "cue_src": "",
+  "absent_hold_seconds": 3,
+  "reset": {
+    "cooldown_seconds": 6,
+    "clear_pairing": true,
+    "close_windows": true,
+    "not_ready_notify": true,
+    "not_ready_message": "Card detected — system is resetting, not ready yet."
+  },
+  "surfaces": {
+    "terminal": {
+      "on": true
+    },
+    "cuevault": {
+      "on": true
+    },
+    "pipeline": {
+      "on": true,
+      "url": "https://nickcottrell.github.io/pipeline/",
+      "window": {
+        "width": 420,
+        "height": 900
+      }
+    }
+  }
+}
